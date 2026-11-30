@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-view="fluid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuraVox: say it, and it's reported</title>
+<meta name="description" content="Voice-first civic, emergency and everyday help for India. Speak in Hindi, English or Hinglish.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23ff4b2b%27/%3E%3Cpath d=%27M8 13v6M12 9v14M16 6v20M20 10v12M24 14v4%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="bgs" id="bgs" aria-hidden="true"><div class="bg on" data-bg="hero"></div><div class="bg" data-bg="emergency"></div><div class="bg" data-bg="area"></div><div class="bg" data-bg="forms"></div><div class="bg" data-bg="extra"></div><div class="bg" data-bg="mine"></div></div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <a class="brand" href="#/" aria-label="Home"><span class="mark"><i></i><i></i><i></i><i></i></span><b id="brandName">NeuraVox</b></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#/" data-go="hero" data-t="nav_home">Home</a>
+    <a href="#/" data-go="row-emergency" data-t="nav_em">Emergency</a>
+    <a href="#/" data-go="row-area" data-t="nav_area">Around you</a>
+    <a href="#/" data-go="row-forms" data-t="nav_forms">Forms</a>
+    <a href="#/" data-go="row-extra" data-t="nav_extra">Extras</a>
+    <a href="#/" data-go="row-mine" data-t="nav_mine">My reports</a>
+  </nav>
+  <div class="tools">
+    <div class="lang" id="langBar" role="group" aria-label="Language"></div>
+    <button class="kill" id="kill" role="switch" aria-checked="true" aria-label="Animated view. Switch for a plain, simple view." title="">
+      <span class="kt"><span class="kn"><svg class="ico k-on" viewBox="0 0 24 24"><path d="M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0"/></svg><svg class="ico k-off" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i><span data-t="eyebrow"></span></span>
+      <h1><span class="ln" data-t="h1a">Something wrong?</span><span class="ln g" data-t="h1b">Just say it.</span></h1>
+      <p class="sub" data-t="sub"></p>
+      <div class="cta">
+        <button class="btn primary big" id="speakNow"><svg class="ico" viewBox="0 0 24 24"><path data-i="mic"/></svg><span data-t="speak">Speak now</span></button>
+        <button class="btn ghost big" data-go="row-emergency"><span data-t="browse">Browse services</span><svg class="ico" viewBox="0 0 24 24"><path data-i="arrow"/></svg></button>
+      </div>
+      <div class="sos" id="sos"></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="blobart"><div class="core"></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="bub b1">तार गिर गया है</div>
+      <div class="bub b2">Fire near the market</div>
+      <div class="bub b3">தெருவிளக்கு எரியவில்லை</div>
+      <div class="bub b4">రోడ్డుపై గుంత ఉంది</div>
+    </div>
+  </section>
+
+  <div class="rows" id="rows"></div>
+
+  <footer class="foot">
+    <span data-t="foot1"></span>
+    <span data-t="foot2"></span>
+  </footer>
+</main>
+
+<!-- Full-screen stage for a service, the assistant and a report -->
+<div class="stage" id="stage" hidden>
+  <div class="stage-bg" aria-hidden="true"></div>
+  <div class="stage-inner" id="stageInner"></div>
+</div>
+
+<script src="assets/services.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/art.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
