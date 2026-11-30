@@ -87,7 +87,7 @@ if __name__ == "__main__":
     srv = None
     for port in range(PORT, PORT + 20):
         try:
-            srv = Server(("127.0.0.1", port), Handler)
+            srv = Server(("0.0.0.0", port), Handler)
             break
         except OSError:
             print("Port %d is busy (maybe an old copy is still running). Trying the next one..." % port)
@@ -99,7 +99,8 @@ if __name__ == "__main__":
     print("=== NeuraVox is running. Open this exact address:", url, "===")
     print("Wispr Flow API:", "ON" if KEY else "off (browser speech + dictation box)")
     print("Press Ctrl+C to stop.")
-    threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+    if os.environ.get("DOCKER") != "1":
+        threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

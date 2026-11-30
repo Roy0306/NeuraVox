@@ -1,0 +1,12 @@
+
+services:
+  neuravox:
+    build: .
+    container_name: neuravox
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      DOCKER: "1"
+      WISPR_API_KEY: ${WISPR_API_KEY:-}
+    restart: unless-stopped
